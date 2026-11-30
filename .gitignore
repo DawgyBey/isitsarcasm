@@ -31,4 +31,10 @@ dist/
 
 data/*
 !data/.gitkeep
+!data/GEN-sarc-notsarc.csv
+!data/HYP-sarc-notsarc.csv
+!data/RQ-sarc-notsarc.csv
+!data/Sarcasm_Headlines_Dataset.json
+!data/train-balanced-sarcasm.csv
+!data/train.En.csv
 *.pkl

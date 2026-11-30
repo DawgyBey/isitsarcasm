@@ -1,13 +1,13 @@
-# Sarcasm Detector
+# isitSarcasm
 
 A simple web app that tells whether a sentence is sarcastic or not. Type a sentence, click **Check**, and the model shows the result with a confidence percentage.
 
-The model is trained on about 42,500 sentences from five public sarcasm datasets. It reaches about **71% accuracy** on a held-out test set.
+The model is trained on about 42,500 sentences from five public sarcasm datasets. It reaches about **71.24% accuracy** on a held-out test set.
 
 ## How it works
 
 1. The text is cleaned (lowercase, links and usernames removed, only letters, numbers, spaces, `!` and `?` kept).
-2. The cleaned text is turned into numbers with **TF-IDF** (single words and word pairs).
+2. The cleaned text is turned into numbers with **TF-IDF** (single words, word pairs, and character sequences).
 3. A **Logistic Regression** model gives the probability that the sentence is sarcastic.
 4. A **Flask** backend sends the result to a plain HTML page.
 
@@ -21,14 +21,24 @@ sarcasm-app/
 ├── requirements.txt    # Python libraries
 ├── templates/
 │   └── index.html      # the web page
-└── data/               # put the dataset files here (not included)
+└── data/               # included training datasets
 ```
 
 ## Datasets
 
-The datasets are **not included** in this repo. Download them and put them directly inside the `data/` folder.
+The six datasets used for training are included in `data/`. The 244 MB
+`train-balanced-sarcasm.csv` file is stored with Git LFS; install Git LFS before
+cloning so it is downloaded with the repository. If you already cloned without
+Git LFS, install it and run `git lfs pull` from the repository directory.
 
-| File(s) in `data/` | Dataset | Link |
+Git LFS is available at https://git-lfs.com/. After installing it, enable it
+for your user with:
+
+```bash
+git lfs install
+```
+
+| File(s) in `data/` | Dataset | Original source |
 |---|---|---|
 | `train-balanced-sarcasm.csv` | Sarcasm on Reddit (based on SARC) | Kaggle: search "Sarcasm on Reddit" |
 | `Sarcasm_Headlines_Dataset.json` | News Headlines Dataset for Sarcasm Detection | https://github.com/rishabhmisra/News-Headlines-Dataset-For-Sarcasm-Detection (also on Kaggle) |
@@ -81,7 +91,7 @@ Press `Ctrl + C` in the terminal to stop the server.
 | Version | Accuracy |
 |---|---|
 | TF-IDF (single words) + Logistic Regression | 69.3% |
-| TF-IDF (single words and word pairs) + Logistic Regression | **71.1%** |
+| TF-IDF (words and character sequences) + Logistic Regression | **71.24%** |
 
 Test set: 8,501 sentences (20% of the combined data). Precision and recall are balanced for both classes (about 0.70).
 
