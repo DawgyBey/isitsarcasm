@@ -21,7 +21,7 @@ def predict():
         return jsonify({"error": "Please type a sentence."}), 400
 
     vec = vectorizer.transform([clean_text(text)])
-    prob = model.predict_proba(vec)[0][1]   # chance of sarcasm
+    prob = model.predict_proba(vec)[0][1]  
 
     return jsonify({
         "sarcastic": bool(prob >= 0.5),
